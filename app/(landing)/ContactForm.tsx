@@ -60,10 +60,10 @@ export default function ContactForm() {
 
   if (isSuccess) {
     return (
-      <div className="rounded-2xl max-w-lg mx-auto my-12 bg-green-50 dark:bg-green-900/20 p-8 text-center">
-        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/40">
+      <div className="rounded-2xl max-w-lg mx-auto my-12 bg-green-500/10 border border-green-500/20 p-8 text-center">
+        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-500/20">
           <svg
-            className="h-8 w-8 text-green-600 dark:text-green-400"
+            className="h-8 w-8 text-green-400"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -76,10 +76,10 @@ export default function ContactForm() {
             />
           </svg>
         </div>
-        <h3 className="mb-2 text-xl font-semibold text-green-800 dark:text-green-200">
+        <h3 className="mb-2 text-xl font-semibold text-green-300">
           ส่งข้อมูลสำเร็จ!
         </h3>
-        <p className="text-green-700 dark:text-green-300">
+        <p className="text-green-400">
           ขอบคุณที่สนใจ ทีมงานจะติดต่อกลับโดยเร็ว
         </p>
         <Button
@@ -94,13 +94,36 @@ export default function ContactForm() {
   }
 
   return (
-    <>
-        <h1 className="mb-6 text-center text-3xl font-bold text-slate-800 dark:text-slate-200">
-            ติดต่อเรา (ส่งเข้า n8n ผ่าน API Route)
-        </h1>
-        <form onSubmit={handleSubmit} className="space-y-6 max-w-lg mx-auto my-12">
+    <section id="contact" className="py-24 bg-black">
+        <div className="mx-auto max-w-7xl px-6 text-center mb-12">
+            <div className="reveal">
+                <h2 className="mb-4 text-3xl font-bold tracking-tight text-white">
+                    ยกระดับการเข้าถึงองค์ความรู้
+                    <br />
+                    <span className="bg-gradient-to-r from-blue-400 to-sky-400 bg-clip-text text-transparent">
+                        ของฝ่ายการช่างกลด้วย AI Chatbot
+                    </span>
+                </h2>
+                <p className="mx-auto max-w-2xl text-white/60 mb-8">
+                    สนับสนุนการเรียนรู้ การค้นหาข้อมูล และการใช้ประโยชน์จากองค์ความรู้ของหน่วยงานให้เกิดประสิทธิภาพมากยิ่งขึ้น
+                </p>
+                <div className="flex items-center justify-center gap-4 mb-12">
+                    <a href="/auth/signup" className="inline-flex items-center gap-2 rounded-lg bg-red-600 hover:bg-red-700 px-6 py-3 text-sm font-semibold text-white transition-colors">
+                        เริ่มใช้งาน
+                    </a>
+                    <a href="#contact-form" className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 hover:bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-colors">
+                        ติดต่อผู้ดูแลระบบ
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div id="contact-form">
+        <h3 className="mb-6 text-center text-xl font-semibold text-white">
+            ติดต่อผู้ดูแลระบบ
+        </h3>
+        <form onSubmit={handleSubmit} className="reveal space-y-6 max-w-lg mx-auto rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm p-6">
         {error && (
-            <div className="rounded-lg bg-red-50 dark:bg-red-900/20 p-4 text-red-700 dark:text-red-300">
+            <div className="rounded-lg bg-red-500/10 border border-red-500/20 p-4 text-red-400">
             {error}
             </div>
         )}
@@ -108,7 +131,7 @@ export default function ContactForm() {
         <div>
             <label
             htmlFor="name"
-            className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300"
+            className="mb-2 block text-sm font-medium text-white/80"
             >
             ชื่อ-นามสกุล *
             </label>
@@ -119,7 +142,7 @@ export default function ContactForm() {
             value={formData.name}
             onChange={handleChange}
             required
-            className="w-full rounded-lg border border-slate-300 px-4 py-3 focus:border-blue-500 focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+            className="w-full rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-white/30 focus:border-purple-500 focus:outline-none transition"
             placeholder="กรอกชื่อของคุณ"
             />
         </div>
@@ -127,7 +150,7 @@ export default function ContactForm() {
         <div>
             <label
             htmlFor="phone"
-            className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300"
+            className="mb-2 block text-sm font-medium text-white/80"
             >
             เบอร์โทรศัพท์ *
             </label>
@@ -139,7 +162,7 @@ export default function ContactForm() {
             onChange={handleChange}
             required
             pattern="[0-9]{10}"
-            className="w-full rounded-lg border border-slate-300 px-4 py-3 focus:border-blue-500 focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+            className="w-full rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-white/30 focus:border-purple-500 focus:outline-none transition"
             placeholder="08x-xxx-xxxx"
             />
         </div>
@@ -147,7 +170,7 @@ export default function ContactForm() {
         <div>
             <label
             htmlFor="service"
-            className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300"
+            className="mb-2 block text-sm font-medium text-white/80"
             >
             บริการที่สนใจ *
             </label>
@@ -157,7 +180,7 @@ export default function ContactForm() {
             value={formData.service}
             onChange={handleChange}
             required
-            className="w-full rounded-lg border border-slate-300 px-4 py-3 focus:border-blue-500 focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+            className="w-full rounded-lg border border-white/15 bg-black/80 px-4 py-3 text-white focus:border-purple-500 focus:outline-none transition"
             >
             <option value="">เลือกบริการ</option>
             <option value="ai-chatbot">AI Chatbot สำหรับธุรกิจ</option>
@@ -170,7 +193,7 @@ export default function ContactForm() {
         <div>
             <label
             htmlFor="message"
-            className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300"
+            className="mb-2 block text-sm font-medium text-white/80"
             >
             ข้อความเพิ่มเติม
             </label>
@@ -180,7 +203,7 @@ export default function ContactForm() {
             value={formData.message}
             onChange={handleChange}
             rows={4}
-            className="w-full rounded-lg border border-slate-300 px-4 py-3 focus:border-blue-500 focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+            className="w-full rounded-lg border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-white/30 focus:border-purple-500 focus:outline-none transition"
             placeholder="บอกเราเพิ่มเติมเกี่ยวกับความต้องการของคุณ"
             />
         </div>
@@ -188,7 +211,7 @@ export default function ContactForm() {
         <Button
             type="submit"
             disabled={isSubmitting}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 text-lg"
+            className="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 text-lg"
         >
             {isSubmitting ? (
             <span className="flex items-center justify-center gap-2">
@@ -215,6 +238,7 @@ export default function ContactForm() {
             )}
         </Button>
         </form>
-    </>
+        </div>
+    </section>
   )
 }

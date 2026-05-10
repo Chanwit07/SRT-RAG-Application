@@ -2,23 +2,24 @@
 
 import Link from "next/link"
 import { useState, useEffect, useCallback, useSyncExternalStore } from "react"
-import { Sparkles } from "lucide-react"
+import { Train } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { themeStore } from "@/lib/theme-store"
 
 const navLinks = [
-    { href: "/#home", label: "หน้าแรก" },
-    { href: "/#features", label: "ฟีเจอร์" },
-    { href: "/#about", label: "เกี่ยวกับเรา" },
-    { href: "/#team", label: "ทีมงาน" },
-    { href: "/#testimonial", label: "รีวิว" },
-     { href: "/#lead", label: "สนใจบริการ" },
+    { href: "/#home", label: "หน้าหลัก" },
+    { href: "/#features", label: "ความสามารถ" },
+    { href: "/#team", label: "การใช้งาน" },
+    { href: "/#tech-stack", label: "คลังความรู้" },
+    { href: "/#lead", label: "คำถามที่พบบ่อย" },
+    { href: "/#contact", label: "ติดต่อ" },
 ]
 
 function Navbar() {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+    const [isScrolled, setIsScrolled] = useState(false)
 
-     const isDarkMode = useSyncExternalStore(
+    const isDarkMode = useSyncExternalStore(
         themeStore.subscribe,
         themeStore.getSnapshot,
         themeStore.getServerSnapshot
@@ -28,17 +29,29 @@ function Navbar() {
         themeStore.initTheme()
     }, [])
 
+    useEffect(() => {
+        const onScroll = () => setIsScrolled(window.scrollY > 20)
+        window.addEventListener("scroll", onScroll, { passive: true })
+        return () => window.removeEventListener("scroll", onScroll)
+    }, [])
+
     const toggleDarkMode = useCallback(() => {
         themeStore.setTheme(!isDarkMode)
     }, [isDarkMode])
 
     return (
-        <header className="fixed left-0 top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
+        <header
+            className={`fixed left-0 top-0 w-full z-50 transition-all duration-300 ${
+                isScrolled
+                    ? "bg-black/85 backdrop-blur-md border-b border-white/10"
+                    : "bg-transparent border-b border-transparent"
+            }`}
+        >
             <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-6">
                 {/* Logo */}
                 <Link href="/#home" className="flex items-center gap-2">
-                    <Sparkles className="h-5 w-5 text-purple-600" />
-                    <span className="hidden lg:block text-lg font-bold">AI Native App</span>
+                    <Train className="h-5 w-5 text-red-500" />
+                    <span className="hidden lg:block text-lg font-bold text-white">SRT-RAG App</span>
                 </Link>
 
                 {/* Desktop Navigation */}
@@ -47,7 +60,7 @@ function Navbar() {
                         <Link
                             key={link.href}
                             href={link.href}
-                            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                            className="text-sm font-medium text-white/70 hover:text-white transition-colors"
                         >
                             {link.label}
                         </Link>
@@ -59,7 +72,7 @@ function Navbar() {
                     {/* Theme Toggle */}
                     <button
                         onClick={toggleDarkMode}
-                        className="flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer"
+                        className="flex h-9 w-9 items-center justify-center rounded-full text-white/70 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
                         aria-label="Toggle theme"
                     >
                         {/* Moon icon (light mode) */}
@@ -97,19 +110,19 @@ function Navbar() {
                     </button>
 
                     <Link href="/auth/signin">
-                        <Button variant="ghost" size="sm">
+                        <Button variant="ghost" size="sm" className="text-white/80 hover:text-white hover:bg-white/10">
                             เข้าสู่ระบบ
                         </Button>
                     </Link>
                     <Link href="/auth/signup">
-                        <Button size="sm" className="bg-purple-600 hover:bg-purple-700 text-white">
-                            เริ่มต้นใช้งาน
+                        <Button size="sm" className="bg-red-600 hover:bg-red-700 text-white">
+                            เริ่มใช้งาน
                         </Button>
                     </Link>
 
                     {/* Mobile Menu Toggle */}
                     <button
-                        className="text-muted-foreground flex h-9 w-9 items-center justify-center lg:hidden"
+                        className="text-white/70 flex h-9 w-9 items-center justify-center lg:hidden"
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                         aria-label="Toggle menu"
                     >
@@ -128,14 +141,14 @@ function Navbar() {
 
             {/* Mobile Menu */}
             {isMobileMenuOpen && (
-                <div className="lg:hidden border-t bg-background/95 backdrop-blur-md">
+                <div className="lg:hidden border-t border-white/10 bg-black/90 backdrop-blur-md">
                     <nav className="mx-auto max-w-7xl px-6 py-4 space-y-3">
                         {navLinks.map((link) => (
                             <Link
                                 key={link.href}
                                 href={link.href}
                                 onClick={() => setIsMobileMenuOpen(false)}
-                                className="block text-sm font-medium text-muted-foreground hover:text-foreground transition-colors py-1"
+                                className="block text-sm font-medium text-white/70 hover:text-white transition-colors py-1"
                             >
                                 {link.label}
                             </Link>

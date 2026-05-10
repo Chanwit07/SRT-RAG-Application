@@ -1,55 +1,64 @@
-import { Bot, Shield, Database, Zap } from "lucide-react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Search, MessageSquare, Database, FileText, BookOpen, Shield } from "lucide-react"
 
 const features = [
     {
-        icon: Shield,
-        title: "Secure Authentication",
-        description: "Better Auth with Social Login, MFA, RBAC — ระบบยืนยันตัวตนที่ปลอดภัยและทันสมัย",
+        icon: Search,
+        title: "Intelligent Search",
+        description: "ค้นหาข้อมูลและองค์ความรู้ที่เกี่ยวข้องได้อย่างแม่นยำ ด้วยเทคโนโลยี Semantic Search",
+    },
+    {
+        icon: MessageSquare,
+        title: "AI Chat Assistant",
+        description: "ถามตอบข้อมูลด้วยภาษาธรรมชาติภาษาไทย ได้คำตอบที่ชัดเจนและเข้าใจง่าย",
     },
     {
         icon: Database,
-        title: "RAG Knowledge Base",
-        description: "สร้างฐานความรู้ AI ด้วย pgVector และ OpenAI Embeddings — ค้นหาข้อมูลจากความหมาย",
+        title: "Knowledge Retrieval",
+        description: "ดึงข้อมูลจากคลังความรู้ภายในหน่วยงานได้อย่างครอบคลุมและรวดเร็ว",
     },
     {
-        icon: Bot,
-        title: "AI Chatbot",
-        description: "Chatbot อัจฉริยะที่ตอบคำถามจากเอกสารองค์กร — รองรับ Web และ LINE",
+        icon: FileText,
+        title: "Document Guidance",
+        description: "ช่วยค้นหาคู่มือการปฏิบัติงาน ระเบียบ และเอกสารอ้างอิงที่ต้องการได้ทันที",
     },
     {
-        icon: Zap,
-        title: "Automation & Deploy",
-        description: "Workflow Automation ด้วย n8n และ Container Deployment ด้วย Podman",
+        icon: BookOpen,
+        title: "Learning Support",
+        description: "สนับสนุนการเรียนรู้และพัฒนาความรู้ของบุคลากรใหม่และบุคลากรปัจจุบัน",
+    },
+    {
+        icon: Shield,
+        title: "Secure Internal Usage",
+        description: "ออกแบบสำหรับการใช้งานภายในองค์กร ปลอดภัย เหมาะสำหรับข้อมูลราชการ",
     },
 ]
 
 export default function Features() {
     return (
-        <section id="features" className="border-t bg-muted/30 py-24">
+        <section id="features" className="py-24 bg-black">
             <div className="mx-auto max-w-7xl px-6">
-                <div className="mb-16 text-center">
-                    <h2 className="mb-4 text-3xl font-bold tracking-tight">
-                        ฟีเจอร์หลัก
+                <div className="mb-16 text-center reveal">
+                    <h2 className="mb-4 text-3xl font-bold tracking-tight text-white">
+                        ความสามารถหลัก
                     </h2>
-                    <p className="mx-auto max-w-2xl text-muted-foreground">
-                        เทคโนโลยีที่ทันสมัยและครบวงจร สำหรับการสร้าง AI-Native Application
+                    <p className="mx-auto max-w-2xl text-white/60">
+                        SRT-RAG Application รวบรวมฟังก์ชันที่จำเป็นสำหรับการจัดการองค์ความรู้ในหน่วยงาน
                     </p>
                 </div>
 
-                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-                    {features.map((feature) => (
-                        <Card key={feature.title} className="group transition-all hover:shadow-lg hover:border-purple-500/50">
-                            <CardHeader>
-                                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-lg bg-purple-100 text-purple-600 transition-colors group-hover:bg-purple-600 group-hover:text-white dark:bg-purple-900/30">
-                                    <feature.icon className="h-6 w-6" />
-                                </div>
-                                <CardTitle className="text-lg">{feature.title}</CardTitle>
-                            </CardHeader>
-                            <CardContent>
-                                <p className="text-sm text-muted-foreground">{feature.description}</p>
-                            </CardContent>
-                        </Card>
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    {features.map((feature, i) => (
+                        <div
+                            key={feature.title}
+                            className="reveal group rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm p-6 transition-all hover:border-blue-500/50 hover:bg-white/8 hover:shadow-lg hover:shadow-blue-500/10"
+                            style={{ transitionDelay: `${i * 80}ms` }}
+                        >
+                            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-blue-500/20 text-blue-400 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                                <feature.icon className="h-6 w-6" />
+                            </div>
+                            <h3 className="mb-2 font-semibold text-white">{feature.title}</h3>
+                            <p className="text-sm text-white/60">{feature.description}</p>
+                        </div>
                     ))}
                 </div>
             </div>

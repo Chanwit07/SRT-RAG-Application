@@ -1,70 +1,76 @@
-import { Star, Quote } from "lucide-react"
-
-const testimonials = [
+const workflowSteps = [
     {
-        name: "วิทยา สมาร์ท",
-        role: "Senior Developer",
-        company: "TechCorp Thailand",
-        quote: "หลักสูตรนี้ทำให้เข้าใจ AI-Native Development ได้อย่างลึกซึ้ง ทำโปรเจกต์จริงตั้งแต่วันแรก ใช้งานจริงได้เลยหลังเรียนจบ",
-        rating: 5,
+        step: "01",
+        label: "Ask",
+        title: "ถามคำถาม",
+        description: "บุคลากรพิมพ์คำถามด้วยภาษาไทยธรรมชาติ เช่น \"ขั้นตอนการตรวจสอบระบบเบรกรถจักรดีเซลคืออะไร?\" หรือ \"คู่มือการซ่อมบำรุงหัวรถจักรมีอยู่ที่ไหน?\"",
+        color: "blue",
     },
     {
-        name: "ปาริชาต ดิจิทัล",
-        role: "Full Stack Developer",
-        company: "Digital Innovation Co.",
-        quote: "ชอบที่สอน RAG และ pgVector แบบเข้าใจง่าย ทำให้สร้าง Knowledge Base ได้จริงๆ เชื่อม LINE ได้ด้วย ประทับใจมาก",
-        rating: 5,
+        step: "02",
+        label: "Retrieve",
+        title: "ค้นข้อมูลองค์ความรู้",
+        description: "ระบบ AI ค้นหาและดึงข้อมูลที่เกี่ยวข้องที่สุดจากคลังเอกสารและองค์ความรู้ภายในหน่วยงาน โดยใช้เทคโนโลยี Vector Search ที่เข้าใจความหมาย",
+        color: "sky",
     },
     {
-        name: "ธนพล นวัตกรรม",
-        role: "Tech Lead",
-        company: "AI Solutions Ltd.",
-        quote: "เนื้อหาครบวงจรตั้งแต่ Auth จนถึง Deploy ด้วย Podman ทีมงานนำไปใช้งานจริงในออฟฟิศได้ทันที ROI สูงมาก",
-        rating: 5,
+        step: "03",
+        label: "Generate",
+        title: "สรุปคำตอบให้เข้าใจง่าย",
+        description: "AI สังเคราะห์ข้อมูลจากแหล่งที่เกี่ยวข้องและสร้างคำตอบที่ครบถ้วน ชัดเจน พร้อมอ้างอิงแหล่งที่มาของข้อมูลอย่างโปร่งใส",
+        color: "blue",
+    },
+    {
+        step: "04",
+        label: "Apply",
+        title: "นำความรู้ไปใช้ในการปฏิบัติงาน",
+        description: "บุคลากรนำคำตอบและองค์ความรู้ที่ได้รับไปใช้งานจริงได้ทันที ช่วยให้การปฏิบัติงานมีประสิทธิภาพและลดข้อผิดพลาด",
+        color: "sky",
     },
 ]
 
 export default function Testimonial() {
     return (
-        <section id="testimonial" className="py-24">
+        <section id="testimonial" className="py-24 bg-black">
             <div className="mx-auto max-w-7xl px-6">
-                <div className="mb-16 text-center">
-                    <h2 className="mb-4 text-3xl font-bold tracking-tight">
-                        รีวิวจากผู้เรียน
+                <div className="mb-16 text-center reveal">
+                    <h2 className="mb-4 text-3xl font-bold tracking-tight text-white">
+                        ขั้นตอนการทำงานของระบบ
                     </h2>
-                    <p className="mx-auto max-w-2xl text-muted-foreground">
-                        ความคิดเห็นจากนักพัฒนาที่ผ่านหลักสูตร AI-Native Developer Masterclass
+                    <p className="mx-auto max-w-2xl text-white/60">
+                        กระบวนการ 4 ขั้นตอนที่เปลี่ยนคำถามของคุณให้เป็นคำตอบที่แม่นยำและนำไปใช้ได้จริง
                     </p>
                 </div>
 
-                <div className="grid gap-8 md:grid-cols-3">
-                    {testimonials.map((item) => (
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+                    {workflowSteps.map((item, i) => (
                         <div
-                            key={item.name}
-                            className="relative rounded-xl border bg-card p-6 shadow-sm transition-all hover:shadow-lg hover:border-purple-500/50"
+                            key={item.step}
+                            className="reveal relative rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm p-6 transition-all hover:border-blue-500/50 hover:shadow-lg hover:shadow-blue-500/10"
+                            style={{ transitionDelay: `${i * 100}ms` }}
                         >
-                            {/* Quote Icon */}
-                            <Quote className="absolute right-6 top-6 h-8 w-8 text-purple-100 dark:text-purple-900/50" />
-
-                            {/* Stars */}
-                            <div className="mb-4 flex gap-1">
-                                {Array.from({ length: item.rating }).map((_, i) => (
-                                    <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                                ))}
+                            {/* Step number */}
+                            <div className="mb-4 flex items-center gap-3">
+                                <span className="text-4xl font-black text-white/10">{item.step}</span>
+                                <span className="rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-0.5 text-xs font-bold text-blue-400 uppercase tracking-widest">
+                                    {item.label}
+                                </span>
                             </div>
 
-                            {/* Quote */}
-                            <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
-                                &ldquo;{item.quote}&rdquo;
+                            {/* Title */}
+                            <h3 className="mb-3 text-lg font-semibold text-white">{item.title}</h3>
+
+                            {/* Description */}
+                            <p className="text-sm leading-relaxed text-white/60">
+                                {item.description}
                             </p>
 
-                            {/* Author */}
-                            <div className="border-t pt-4">
-                                <p className="font-semibold">{item.name}</p>
-                                <p className="text-xs text-muted-foreground">
-                                    {item.role} — {item.company}
-                                </p>
-                            </div>
+                            {/* Connector arrow (except last) */}
+                            {i < workflowSteps.length - 1 && (
+                                <div className="absolute -right-3 top-1/2 hidden -translate-y-1/2 text-white/20 lg:block">
+                                    →
+                                </div>
+                            )}
                         </div>
                     ))}
                 </div>

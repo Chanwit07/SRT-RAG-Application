@@ -1,85 +1,59 @@
-import { Github, Linkedin } from "lucide-react"
+import { Wrench, Cpu, Users } from "lucide-react"
 
-const teamMembers = [
+const useCases = [
     {
-        name: "อ.สามิตร โกยม",
-        role: "Lead Instructor & Developer",
-        bio: "Full-Stack Developer & AI Enthusiast — ผู้สอนหลักสูตร Next.js 16: The AI-Native Developer Masterclass",
-        avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&q=80",
-        github: "#",
-        linkedin: "#",
+        icon: Wrench,
+        title: "ค้นหาคู่มือและขั้นตอนงาน",
+        category: "การค้นหาเอกสาร",
+        description: "ช่างเทคนิคสามารถค้นหาคู่มือการซ่อมบำรุง ขั้นตอนการตรวจสอบ และเอกสารมาตรฐานการปฏิบัติงานได้ทันที โดยไม่ต้องเสียเวลาค้นหาเอกสารด้วยตนเอง",
     },
     {
-        name: "ดร.ปัญญา ศิลป์",
-        role: "AI Research Advisor",
-        bio: "ที่ปรึกษาด้าน AI & Machine Learning — เชี่ยวชาญด้าน NLP, RAG Architecture และ Vector Databases",
-        avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&q=80",
-        github: "#",
-        linkedin: "#",
+        icon: Cpu,
+        title: "สอบถามข้อมูลเพื่อเตรียมงานซ่อมบำรุง",
+        category: "การเตรียมความพร้อม",
+        description: "ก่อนปฏิบัติงาน บุคลากรสามารถสอบถามข้อมูลทางเทคนิค รายการอะไหล่ เครื่องมือที่ต้องใช้ และข้อควรระวังด้านความปลอดภัยได้อย่างครอบคลุม",
     },
     {
-        name: "คุณนภา ดิจิทัล",
-        role: "UX/UI Designer",
-        bio: "ออกแบบ User Experience ที่สวยงามและใช้งานง่าย — เชี่ยวชาญด้าน Design System และ Accessibility",
-        avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&h=200&fit=crop&q=80",
-        github: "#",
-        linkedin: "#",
+        icon: Users,
+        title: "สนับสนุนการถ่ายทอดความรู้",
+        category: "การเรียนรู้องค์กร",
+        description: "ช่วยรักษาและถ่ายทอดองค์ความรู้จากผู้เชี่ยวชาญสู่บุคลากรรุ่นใหม่ เพื่อให้ความรู้ขององค์กรไม่สูญหายไปพร้อมกับการเกษียณอายุ",
     },
 ]
 
 export default function Team() {
     return (
-        <section id="team" className="border-t bg-muted/30 py-24">
+        <section id="team" className="py-24 bg-black">
             <div className="mx-auto max-w-7xl px-6">
-                <div className="mb-16 text-center">
-                    <h2 className="mb-4 text-3xl font-bold tracking-tight">ทีมงาน</h2>
-                    <p className="mx-auto max-w-2xl text-muted-foreground">
-                        ทีมผู้พัฒนาและผู้สอนที่อยู่เบื้องหลังหลักสูตร AI-Native Developer Masterclass
+                <div className="mb-16 text-center reveal">
+                    <h2 className="mb-4 text-3xl font-bold tracking-tight text-white">กรณีการใช้งาน</h2>
+                    <p className="mx-auto max-w-2xl text-white/60">
+                        ตัวอย่างการนำ SRT-RAG App ไปใช้งานจริงในงานประจำวันของฝ่ายการช่างกล
                     </p>
                 </div>
 
                 <div className="grid gap-8 md:grid-cols-3">
-                    {teamMembers.map((member) => (
+                    {useCases.map((item, i) => (
                         <div
-                            key={member.name}
-                            className="group rounded-xl border bg-card p-6 text-center shadow-sm transition-all hover:shadow-lg hover:border-purple-500/50"
+                            key={item.title}
+                            className="reveal group rounded-xl border border-white/10 bg-white/5 backdrop-blur-sm p-6 transition-all hover:border-blue-500/50 hover:bg-white/8 hover:shadow-lg hover:shadow-blue-500/10"
+                            style={{ transitionDelay: `${i * 100}ms` }}
                         >
-                            {/* Avatar */}
-                            <div className="mx-auto mb-4 h-24 w-24 overflow-hidden rounded-full ring-2 ring-purple-500/20 ring-offset-2 ring-offset-background transition-all group-hover:ring-purple-500/50">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
-                                    src={member.avatar}
-                                    alt={member.name}
-                                    className="h-full w-full object-cover"
-                                />
+                            {/* Icon */}
+                            <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-blue-500/20 text-blue-400 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                                <item.icon className="h-7 w-7" />
                             </div>
+
+                            {/* Category badge */}
+                            <span className="mb-3 inline-block rounded-full border border-white/10 bg-white/5 px-3 py-0.5 text-xs font-medium text-white/50">
+                                {item.category}
+                            </span>
 
                             {/* Info */}
-                            <h3 className="mb-1 text-lg font-semibold">{member.name}</h3>
-                            <p className="mb-3 text-sm font-medium text-purple-600 dark:text-purple-400">
-                                {member.role}
+                            <h3 className="mb-3 text-lg font-semibold text-white leading-snug">{item.title}</h3>
+                            <p className="text-sm text-white/60 leading-relaxed">
+                                {item.description}
                             </p>
-                            <p className="mb-4 text-sm text-muted-foreground leading-relaxed">
-                                {member.bio}
-                            </p>
-
-                            {/* Social Links */}
-                            <div className="flex items-center justify-center gap-3">
-                                <a
-                                    href={member.github}
-                                    className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
-                                    aria-label={`${member.name} GitHub`}
-                                >
-                                    <Github className="h-4 w-4" />
-                                </a>
-                                <a
-                                    href={member.linkedin}
-                                    className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
-                                    aria-label={`${member.name} LinkedIn`}
-                                >
-                                    <Linkedin className="h-4 w-4" />
-                                </a>
-                            </div>
                         </div>
                     ))}
                 </div>

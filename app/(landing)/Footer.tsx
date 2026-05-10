@@ -1,44 +1,52 @@
 import Link from "next/link"
-import { Sparkles } from "lucide-react"
+import { Train } from "lucide-react"
 
 export default function Footer() {
     return (
-        <footer className="border-t bg-muted/30 py-12">
+        <footer className="border-t border-white/10 bg-black py-12">
             <div className="mx-auto max-w-7xl px-6">
                 <div className="grid gap-8 md:grid-cols-3">
                     {/* Brand */}
                     <div>
                         <div className="mb-3 flex items-center gap-2">
-                            <Sparkles className="h-5 w-5 text-purple-600" />
-                            <span className="text-lg font-bold">AI Native App</span>
+                            <Train className="h-5 w-5 text-red-500" />
+                            <span className="text-lg font-bold text-white">SRT-RAG Application</span>
                         </div>
-                        <p className="text-sm text-muted-foreground leading-relaxed">
-                            AI-Native Application สร้างจากหลักสูตร
-                            Next.js 16: The AI-Native Developer Masterclass
+                        <p className="text-sm text-white/50 leading-relaxed">
+                            ระบบ AI Chatbot สำหรับงาน Knowledge Management
+                            ของฝ่ายการช่างกล
+                        </p>
+                        <p className="mt-2 text-sm font-medium text-white/40">
+                            ฝ่ายการช่างกล การรถไฟแห่งประเทศไทย
                         </p>
                     </div>
 
                     {/* Links */}
                     <div>
-                        <h3 className="mb-3 font-semibold">ลิงก์ด่วน</h3>
-                        <ul className="space-y-2 text-sm text-muted-foreground">
+                        <h3 className="mb-3 font-semibold text-white">เมนูหลัก</h3>
+                        <ul className="space-y-2 text-sm text-white/50">
                             <li>
-                                <Link href="/#features" className="hover:text-foreground transition-colors">
-                                    ฟีเจอร์
+                                <Link href="/#features" className="hover:text-white transition-colors">
+                                    ความสามารถ
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/#about" className="hover:text-foreground transition-colors">
-                                    เกี่ยวกับเรา
+                                <Link href="/#team" className="hover:text-white transition-colors">
+                                    การใช้งาน
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/#team" className="hover:text-foreground transition-colors">
-                                    ทีมงาน
+                                <Link href="/#tech-stack" className="hover:text-white transition-colors">
+                                    คลังความรู้
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/auth/signin" className="hover:text-foreground transition-colors">
+                                <Link href="/#lead" className="hover:text-white transition-colors">
+                                    คำถามที่พบบ่อย
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/auth/signin" className="hover:text-white transition-colors">
                                     เข้าสู่ระบบ
                                 </Link>
                             </li>
@@ -47,22 +55,20 @@ export default function Footer() {
 
                     {/* Contact */}
                     <div>
-                        <h3 className="mb-3 font-semibold">ติดต่อ</h3>
-                        <ul className="space-y-2 text-sm text-muted-foreground">
-                            <li>IT Genius Engineering</li>
-                            <li>อ.สามิตร โกยม</li>
-                            <li>
-                                <a href="https://www.itgenius.co.th" className="text-purple-500 hover:text-purple-400 transition-colors">
-                                    www.itgenius.co.th
-                                </a>
+                        <h3 className="mb-3 font-semibold text-white">ข้อมูลหน่วยงาน</h3>
+                        <ul className="space-y-2 text-sm text-white/50">
+                            <li>ฝ่ายการช่างกล</li>
+                            <li>การรถไฟแห่งประเทศไทย</li>
+                            <li className="pt-2 text-white/30 italic">
+                                — ข้อมูลติดต่อหน่วยงาน —
                             </li>
                         </ul>
                     </div>
                 </div>
 
-                <div className="mt-10 border-t pt-6 text-center text-sm text-muted-foreground">
-                    <p>© 2026 AI Native App — Next.js 16: The AI-Native Developer Masterclass</p>
-                    <p className="mt-1">โดย อ.สามิตร โกยม (IT Genius Engineering)</p>
+                <div className="mt-10 border-t border-white/10 pt-6 text-center text-sm text-white/40">
+                    <p>© 2567 SRT-RAG Application — ระบบ AI สำหรับการจัดการองค์ความรู้</p>
+                    <p className="mt-1">ฝ่ายการช่างกล การรถไฟแห่งประเทศไทย</p>
                 </div>
             </div>
         </footer>
